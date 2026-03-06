@@ -49,11 +49,32 @@
 import { Canvas } from '@react-three/fiber'
 
 export default function Exercice2() {
-  return (
-    <div style={{ width: '100%', height: '100vh' }}>
-      <Canvas>
-        {/* Tes lumieres et meshes ici */}
-      </Canvas>
-    </div>
-  )
+    return (
+        <div style={{ width: '100%', height: '100vh' }}>
+            <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[5, 5, 5]} intensity={1} />
+
+                <mesh position={[2, 1, 0]}>
+                    <boxGeometry />
+                    <meshStandardMaterial color="orange" />
+                </mesh>
+
+                <mesh position={[-2, 1, 0]}>
+                    <sphereGeometry args={[1, 32, 32]} />
+                    <meshStandardMaterial metalness={1} roughness={0.5} />
+                </mesh>
+
+                <mesh position={[0, 1, -1]}>
+                    <torusKnotGeometry args={[0.6, 0.2, 100, 16]} />
+                    <meshStandardMaterial color="red" />
+                </mesh>
+
+                <mesh rotation={[-Math.PI / 2, 0, 0]}>
+                    <planeGeometry args={[10, 10]} />
+                    <meshStandardMaterial color="white" />
+                </mesh>
+            </Canvas>
+        </div>
+    )
 }
