@@ -72,16 +72,51 @@
 
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
+import { Physics, RigidBody } from '@react-three/rapier'
+
+const positions: [number, number, number][] = [
+    [1, 7, 1],
+    [0.2, 7, 0],
+    [0.2, 7, 0.3],
+    [0.1, 9, 0.4],
+    [0.0, 8, 0.2],
+    [0.0, 8, 0.2],
+    [0.2, 9, 0.7],
+]
 
 export default function Exercice6() {
-  return (
-    <div style={{ width: '100%', height: '100vh' }}>
-      <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        <OrbitControls />
-        {/* Ton <Physics> world ici */}
-      </Canvas>
-    </div>
-  )
+    return (
+        <div style={{ width: '100%', height: '100vh' }}>
+            <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[5, 5, 5]} intensity={1} />
+                <OrbitControls />
+
+                <Physics debug>
+                    <RigidBody position={[0, 5, 0]}>
+                        <mesh>
+                            <boxGeometry />
+                            <meshStandardMaterial color="orange" />
+                        </mesh>
+                    </RigidBody>
+
+                    {positions.map((position, i) => (
+                        <RigidBody position={position} colliders="ball" key={i}>
+                            <mesh>
+                                <sphereGeometry args={[0.2]} />
+                                <meshStandardMaterial color="blue" />
+                            </mesh>
+                        </RigidBody>
+                    ))}
+
+                    <RigidBody type="fixed" rotation={[-Math.PI / 2, 0, 0]}>
+                        <mesh>
+                            <planeGeometry args={[10, 10]} />
+                            <meshStandardMaterial color="#444" />
+                        </mesh>
+                    </RigidBody>
+                </Physics>
+            </Canvas>
+        </div>
+    )
 }
