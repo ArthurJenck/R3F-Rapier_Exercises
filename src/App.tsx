@@ -1,6 +1,6 @@
 // import Exercice1 from './exercices/Exercice1'
-import Exercice2 from './exercices/Exercice2'
-// import Exercice3 from './exercices/Exercice3'
+// import Exercice2 from './exercices/Exercice2'
+import Exercice3 from './exercices/Exercice3'
 // import Exercice4 from './exercices/Exercice4'
 // import Exercice5 from './exercices/Exercice5'
 // import Exercice6 from './exercices/Exercice6'
@@ -13,8 +13,8 @@ function App() {
     return (
         <>
             {/* <Exercice1 /> */}
-            <Exercice2 />
-            {/* <Exercice3 /> */}
+            {/* <Exercice2 /> */}
+            <Exercice3 />
             {/* <Exercice4 /> */}
             {/* <Exercice5 /> */}
             {/* <Exercice6 /> */}
