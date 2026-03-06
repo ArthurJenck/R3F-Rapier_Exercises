@@ -53,16 +53,83 @@
  *   de la classe Three.js : makeDefault, enableDamping, maxPolarAngle, etc.
  */
 
-import { Canvas } from '@react-three/fiber'
+import {
+    Environment,
+    GizmoHelper,
+    GizmoViewport,
+    Grid,
+    OrbitControls,
+    Stats,
+} from '@react-three/drei'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
+import type { Mesh, MeshStandardMaterial } from 'three'
+
+const SpinningBox = () => {
+    const meshRef = useRef<Mesh>(null)
+    const materialRef = useRef<MeshStandardMaterial>(null)
+
+    useFrame((state, delta) => {
+        if (!meshRef.current) return
+        meshRef.current.rotation.y += delta
+
+        if (!materialRef.current) return
+        const hue = (state.clock.elapsedTime * 0.05) % 1
+        materialRef.current.color.setHSL(hue, 1, 0.5)
+    })
+
+    return (
+        <mesh ref={meshRef} position={[-1.5, 0, 0]}>
+            <boxGeometry />
+            <meshStandardMaterial ref={materialRef} />
+        </mesh>
+    )
+}
+
+const FloatingBall = () => {
+    const meshRef = useRef<Mesh>(null)
+
+    useFrame((state) => {
+        if (!meshRef.current) return
+
+        meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 2) * 5
+    })
+
+    return (
+        <mesh ref={meshRef} position={[1.5, 0, 0]}>
+            <sphereGeometry args={[0.7, 32, 32]} />
+            <meshStandardMaterial metalness={1} roughness={0.3} />
+        </mesh>
+    )
+}
 
 export default function Exercice4() {
-  return (
-    <div style={{ width: '100%', height: '100vh' }}>
-      <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        {/* OrbitControls, Grid, et tes meshes ici */}
-      </Canvas>
-    </div>
-  )
+    return (
+        <div style={{ width: '100%', height: '100vh' }}>
+            <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[5, 5, 5]} intensity={1} />
+                <OrbitControls makeDefault />
+
+                <Grid
+                    args={[20, 20]}
+                    cellSize={1}
+                    cellColor="#6f6f6f"
+                    sectionSize={5}
+                    sectionColor="#9f9f9f"
+                    fadeDistance={30}
+                />
+
+                <Stats />
+
+                <GizmoHelper>
+                    <GizmoViewport />
+                </GizmoHelper>
+                <Environment preset="sunset" background />
+
+                <SpinningBox />
+                <FloatingBall />
+            </Canvas>
+        </div>
+    )
 }
