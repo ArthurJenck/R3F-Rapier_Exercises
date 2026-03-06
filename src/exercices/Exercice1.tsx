@@ -45,10 +45,17 @@
  *   THREE.MeshBasicMaterial -> <meshBasicMaterial>
  */
 
+import { Canvas } from '@react-three/fiber'
+
 export default function Exercice1() {
     return (
         <div style={{ width: '100%', height: '100vh' }}>
-            {/* Ton Canvas R3F ici */}
+            <Canvas>
+                <mesh>
+                    <boxGeometry args={[2, 1, 1]} />
+                    <meshBasicMaterial color={'red'} />
+                </mesh>
+            </Canvas>
         </div>
     )
 }
