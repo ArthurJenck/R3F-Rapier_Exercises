@@ -59,18 +59,65 @@
  * - L'event object contient : point, distance, face, faceIndex, object
  */
 
-import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
+import { Canvas } from '@react-three/fiber'
+import { useState } from 'react'
+
+type PositionType = [number, number, number]
+
+const positions: PositionType[] = [
+    [0, 0, 0],
+    [2, 0, 0],
+    [0, 2, 0],
+    [0, 0, 2],
+    [2, 2, 0],
+    [0, 2, 2],
+    [2, 0, 2],
+    [2, 2, 2],
+]
+
+const ClickableCube = ({ position }: { position: PositionType }) => {
+    const [color, setColor] = useState('blue')
+    const [hovered, setHovered] = useState(false)
+
+    return (
+        <mesh
+            onClick={(e) => {
+                e.stopPropagation()
+                setColor(color === 'orange' ? 'blue' : 'orange')
+                console.log(e.point)
+            }}
+            onPointerOver={(e) => {
+                e.stopPropagation()
+                setHovered(true)
+                document.body.style.cursor = 'pointer'
+            }}
+            onPointerLeave={(e) => {
+                e.stopPropagation()
+                setHovered(false)
+                document.body.style.cursor = 'auto'
+            }}
+            scale={hovered ? 1.3 : 1}
+            position={position}
+        >
+            <boxGeometry />
+            <meshStandardMaterial color={color} />
+        </mesh>
+    )
+}
 
 export default function Exercice5() {
-  return (
-    <div style={{ width: '100%', height: '100vh' }}>
-      <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        <OrbitControls />
-        {/* Tes cubes interactifs ici */}
-      </Canvas>
-    </div>
-  )
+    return (
+        <div style={{ width: '100%', height: '100vh' }}>
+            <Canvas camera={{ position: [5, 5, 5], fov: 75 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[5, 5, 5]} intensity={1} />
+                <OrbitControls />
+
+                {positions.map((position, i) => (
+                    <ClickableCube key={i} position={position} />
+                ))}
+            </Canvas>
+        </div>
+    )
 }
