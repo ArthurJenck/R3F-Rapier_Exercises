@@ -76,19 +76,104 @@
 
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
-import { Physics } from '@react-three/rapier'
+import {
+    BallCollider,
+    CuboidCollider,
+    Physics,
+    RigidBody,
+} from '@react-three/rapier'
 
 export default function Exercice7() {
-  return (
-    <div style={{ width: '100%', height: '100vh' }}>
-      <Canvas camera={{ position: [8, 8, 8], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        <OrbitControls />
-        <Physics debug>
-          <>{/* Tes rigid bodies avec colliders ici */}</>
-        </Physics>
-      </Canvas>
-    </div>
-  )
+    return (
+        <div style={{ width: '100%', height: '100vh' }}>
+            <Canvas camera={{ position: [8, 8, 8], fov: 75 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[5, 5, 5]} intensity={1} />
+                <OrbitControls />
+
+                <Physics debug>
+                    <RigidBody
+                        colliders={false}
+                        onCollisionEnter={(e) =>
+                            console.log(
+                                'Collision avec ',
+                                e.other.colliderObject
+                            )
+                        }
+                        onCollisionExit={() => console.log('Fin de collision')}
+                    >
+                        <CuboidCollider args={[0.5, 0.5, 0.5]} />
+                        <mesh name="orange-cube">
+                            <boxGeometry />
+                            <meshStandardMaterial color="orange" />
+                        </mesh>
+                    </RigidBody>
+
+                    <RigidBody
+                        colliders={false}
+                        restitution={1}
+                        friction={0.5}
+                        linearDamping={0.5}
+                        angularDamping={0.5}
+                    >
+                        <BallCollider args={[1]} />
+                        <mesh name="blue-sphere">
+                            <sphereGeometry />
+                            <meshStandardMaterial color="blue" />
+                        </mesh>
+                    </RigidBody>
+
+                    <RigidBody
+                        colliders={false}
+                        restitution={0.5}
+                        friction={0.5}
+                        linearDamping={0.5}
+                        angularDamping={0.5}
+                    >
+                        <BallCollider args={[1]} />
+                        <mesh name="blue-sphere">
+                            <sphereGeometry />
+                            <meshStandardMaterial color="blue" />
+                        </mesh>
+                    </RigidBody>
+
+                    <RigidBody
+                        colliders={false}
+                        restitution={0}
+                        friction={0.5}
+                        linearDamping={0.5}
+                        angularDamping={0.5}
+                    >
+                        <BallCollider args={[1]} />
+                        <mesh name="blue-sphere">
+                            <sphereGeometry />
+                            <meshStandardMaterial color="blue" />
+                        </mesh>
+                    </RigidBody>
+
+                    <RigidBody type="fixed">
+                        <CuboidCollider
+                            args={[1, 1, 1]}
+                            position={[3, -4, 0]}
+                            sensor
+                            onIntersectionEnter={() =>
+                                console.log('Objet entré dans la zone')
+                            }
+                        />
+                    </RigidBody>
+
+                    <RigidBody
+                        rotation={[-Math.PI / 2, 0, 0]}
+                        position={[0, -5, 0]}
+                        type="fixed"
+                    >
+                        <mesh>
+                            <planeGeometry args={[20, 20]} />
+                            <meshStandardMaterial />
+                        </mesh>
+                    </RigidBody>
+                </Physics>
+            </Canvas>
+        </div>
+    )
 }
